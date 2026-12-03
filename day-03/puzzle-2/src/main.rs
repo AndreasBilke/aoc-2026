@@ -44,9 +44,9 @@ pub fn process(lines: &Vec<String>) -> usize {
     });
     
     let possible_rects = find_possible_up_right_corners(&trees);
-    possible_rects.iter().map(|(tree, up_right_corner)| {
-        up_right_corner.iter().map(|&c| {
-            is_square(&trees, tree.clone(), c)
+    possible_rects.iter().map(|(up_left_corner, up_right_corners)| {
+        up_right_corners.iter().map(|&up_right_corner| {
+            is_square(&trees, up_left_corner.clone(), up_right_corner)
         }).filter(|&b| b == true).count()
     }).sum()
 }
@@ -68,6 +68,7 @@ fn is_square(trees: &HashSet<(i32, i32)>, p1: (i32, i32), p2: (i32, i32)) -> boo
 
 fn find_possible_up_right_corners(trees: &HashSet<(i32, i32)>) -> HashMap<(i32, i32), Vec<(i32, i32)>> {
     // find for each point (assumed to be up left) a corresponding up right corner
+    
     // this can be found in the whole down right quadrant (except where x is equal of both points)
     // store possible up right corners for further processing
 
